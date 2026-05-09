@@ -1,0 +1,71 @@
+<main class="shell">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">ONLYOFFICE + Angular</p>
+      <h1>Editor conectado al backend local</h1>
+      <p class="lead">
+        Esta pantalla carga la configuracion del documento desde el API .NET y monta el editor usando el
+        servidor ONLYOFFICE de Docker en localhost:8083.
+      </p>
+    </div>
+
+    <div class="status-grid">
+      <article>
+        <span>Backend</span>
+        <strong>{{ apiBaseUrl }}</strong>
+      </article>
+      <article>
+        <span>Document Server</span>
+        <strong>{{ documentServerUrl }}</strong>
+      </article>
+      <article>
+        <span>Documento</span>
+        <strong>{{ documentId }}</strong>
+      </article>
+      <article>
+        <span>Estado</span>
+        <strong>{{ editorReady ? 'Editor listo' : (isLoading ? 'Cargando' : 'Pendiente') }}</strong>
+      </article>
+    </div>
+  </section>
+
+  <section class="alerts" *ngIf="loadError || runtimeError">
+    <article class="alert error" *ngIf="loadError">
+      <h2>Error de carga</h2>
+      <p>{{ loadError }}</p>
+      <button type="button" (click)="reloadConfig()">Reintentar</button>
+    </article>
+
+    <article class="alert warning" *ngIf="runtimeError">
+      <h2>Error del editor</h2>
+      <p>{{ runtimeError }}</p>
+    </article>
+  </section>
+
+  <section class="editor-panel">
+    <header class="panel-header">
+      <div>
+        <p class="panel-label">Vista de integracion</p>
+        <h2>Documento de prueba</h2>
+      </div>
+      <button type="button" (click)="reloadConfig()">Recargar config</button>
+    </header>
+
+    <div class="loading" *ngIf="isLoading">
+      <div class="pulse"></div>
+      <p>Solicitando configuracion al backend...</p>
+    </div>
+
+    <document-editor
+      *ngIf="config && !isLoading"
+      id="docxEditor"
+      [documentServerUrl]="documentServerUrl"
+      [config]="config"
+      width="100%"
+      height="720px"
+      [events_onDocumentReady]="onDocumentReady"
+      [events_onError]="onEditorError"
+      [onLoadComponentError]="onLoadComponentError">
+    </document-editor>
+  </section>
+</main>

@@ -1,5 +1,6 @@
 .vs/
 .vscode/
+node_modules/
 **/bin/
 **/obj/
 **/TestResults/

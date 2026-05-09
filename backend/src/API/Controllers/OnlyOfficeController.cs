@@ -1,3 +1,6 @@
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FormaOnly.API.Controllers;
@@ -59,6 +62,11 @@ public class OnlyOfficeController : ControllerBase
                 }
             }
         };
+
+        if (IsJwtEnabled())
+        {
+            config.Token = GenerateToken(config);
+        }
 
         return Ok(config);
     }
@@ -148,6 +156,68 @@ public class OnlyOfficeController : ControllerBase
     {
         DocumentVersions[documentId] = GetDocumentVersion(documentId) + 1;
     }
+
+    private bool IsJwtEnabled()
+    {
+        return bool.TryParse(_configuration["OnlyOffice:JwtEnabled"], out var enabled) && enabled;
+    }
+
+    private string GenerateToken(OnlyOfficeEditorConfig config)
+    {
+        var secret = _configuration["OnlyOffice:JwtSecret"];
+        if (string.IsNullOrWhiteSpace(secret))
+        {
+            throw new InvalidOperationException("Falta la configuración OnlyOffice:JwtSecret.");
+        }
+
+        var payload = new Dictionary<string, object>
+        {
+            { "document", new Dictionary<string, object>
+                {
+                    { "fileType", config.Document.FileType },
+                    { "key", config.Document.Key },
+                    { "title", config.Document.Title },
+                    { "url", config.Document.Url }
+                }
+            },
+            { "documentType", config.DocumentType },
+            { "editorConfig", new Dictionary<string, object>
+                {
+                    { "callbackUrl", config.EditorConfig.CallbackUrl },
+                    { "mode", config.EditorConfig.Mode },
+                    { "user", new Dictionary<string, object>
+                        {
+                            { "id", config.EditorConfig.User.Id },
+                            { "name", config.EditorConfig.User.Name }
+                        }
+                    }
+                }
+            }
+        };
+
+        var header = new Dictionary<string, object>
+        {
+            { "alg", "HS256" },
+            { "typ", "JWT" }
+        };
+
+        var headerEncoded = Base64UrlEncode(JsonSerializer.SerializeToUtf8Bytes(header));
+        var payloadEncoded = Base64UrlEncode(JsonSerializer.SerializeToUtf8Bytes(payload));
+        var signatureInput = $"{headerEncoded}.{payloadEncoded}";
+
+        using var hmac = new HMACSHA256(Encoding.UTF8.GetBytes(secret));
+        var signature = hmac.ComputeHash(Encoding.UTF8.GetBytes(signatureInput));
+
+        return $"{signatureInput}.{Base64UrlEncode(signature)}";
+    }
+
+    private static string Base64UrlEncode(byte[] data)
+    {
+        return Convert.ToBase64String(data)
+            .TrimEnd('=')
+            .Replace('+', '-')
+            .Replace('/', '_');
+    }
 }
 
 public sealed class OnlyOfficeEditorConfig
@@ -155,6 +225,7 @@ public sealed class OnlyOfficeEditorConfig
     public OnlyOfficeDocumentConfig Document { get; set; } = new();
     public string DocumentType { get; set; } = "word";
     public OnlyOfficeEditorSettings EditorConfig { get; set; } = new();
+    public string? Token { get; set; }
 }
 
 public sealed class OnlyOfficeDocumentConfig

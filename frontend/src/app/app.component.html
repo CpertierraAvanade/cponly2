@@ -1,0 +1,12 @@
+<div class="layout-shell">
+  <header class="topbar">
+    <a class="brand" routerLink="/">FormaOnly</a>
+
+    <nav class="nav-links">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
+      <a routerLink="/onlyoffice" routerLinkActive="active">OnlyOffice</a>
+    </nav>
+  </header>
+
+  <router-outlet></router-outlet>
+</div>

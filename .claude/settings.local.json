@@ -1,0 +1,35 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(xargs grep *)",
+      "Bash(find *)",
+      "PowerShell(Get-ChildItem -Path \"C:\\\\perti\\\\SAYRUTorre\\\\frontend\\\\src\\\\app\" -Recurse -Directory | Select-Object @{n='Path';e={$_.FullName -replace [regex]::Escape\\('C:\\\\perti\\\\SAYRUTorre\\\\frontend\\\\src\\\\app'\\), '.'}} | Sort-Object Path)",
+      "Bash(Get-ChildItem -Path \"C:\\\\perti\\\\SAYRUTorre\\\\backend\" -Recurse -ErrorAction SilentlyContinue)",
+      "Bash(Select-Object -First 50)",
+      "Bash(Get-ChildItem -Path \"C:\\\\perti\\\\SAYRUTorre\\\\frontend\" -Recurse -Directory)",
+      "Bash(Select-Object -ExpandProperty FullName)",
+      "Bash(npx ng *)",
+      "PowerShell(head *)",
+      "Bash(docker-compose config *)",
+      "Bash(dotnet list *)",
+      "Bash(npm audit *)",
+      "Bash(dotnet build *)",
+      "Bash(azure-pipelines)",
+      "Bash(\\\\.gitignore\")",
+      "Bash(grep -E \"\\\\.cs$\")",
+      "Bash(dotnet test *)",
+      "PowerShell(docker info *)",
+      "PowerShell(pg_isready *)",
+      "PowerShell(Test-NetConnection *)",
+      "PowerShell(netstat *)",
+      "PowerShell(Get-Process *)",
+      "PowerShell(docker compose *)",
+      "Bash(Get-ChildItem -Path \"C:\\\\perti\\\\Fraude\\\\antifraude-calidad\" -Recurse -Directory)",
+      "Bash(Select-Object -First 30)",
+      "Bash(Format-Table FullName)",
+      "Bash(Get-ChildItem -Path \"C:\\\\perti\\\\Fraude\\\\antifraude-calidad\\\\frontend\\\\src\\\\app\" -Recurse -Filter \"*.html\")",
+      "PowerShell(docker-compose *)",
+      "PowerShell(Get-ChildItem \"C:\\\\perti\\\\formaonly\" -Recurse -Directory | ForEach-Object { $_.FullName.Replace\\(\"C:\\\\perti\\\\formaonly\\\\\", \"\"\\) })"
+    ]
+  }
+}
