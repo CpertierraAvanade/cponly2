@@ -1,0 +1,12 @@
+.vs/
+.vscode/
+**/bin/
+**/obj/
+**/TestResults/
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+backend/src/API/App_Data/*.docx
+!backend/src/API/App_Data/demo.docx
+*.user
+*.suo
