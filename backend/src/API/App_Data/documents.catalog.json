@@ -1,0 +1,369 @@
+{
+  "documents": [
+    {
+      "id": "11111111-1111-1111-1111-111111111111",
+      "name": "demo.docx",
+      "currentVersionNumber": 2,
+      "isDeleted": false,
+      "createdAtUtc": "2026-05-09T10:45:08.707213Z",
+      "updatedAtUtc": "2026-05-09T11:01:53.3885956Z",
+      "deletedAtUtc": null,
+      "versions": [
+        {
+          "versionNumber": 1,
+          "fileName": "demo.docx",
+          "relativePath": "Documents\\11111111-1111-1111-1111-111111111111\\Versions\\v1.docx",
+          "sizeInBytes": 58195,
+          "createdAtUtc": "2026-05-09T10:45:08.707213Z",
+          "createdBy": "onlyoffice-config",
+          "source": "seed"
+        },
+        {
+          "versionNumber": 2,
+          "fileName": "demo.docx",
+          "relativePath": "Documents\\11111111-1111-1111-1111-111111111111\\Versions\\v2.docx",
+          "sizeInBytes": 81259,
+          "createdAtUtc": "2026-05-09T11:01:53.3885956Z",
+          "createdBy": "onlyoffice-callback",
+          "source": "onlyoffice-callback"
+        }
+      ],
+      "history": [
+        {
+          "id": "a5a6994b-6ae3-4d96-9648-10eb9c7e34b4",
+          "type": "created",
+          "versionNumber": 1,
+          "user": "onlyoffice-config",
+          "details": "Documento inicializado desde demo.docx.",
+          "occurredAtUtc": "2026-05-09T10:45:08.707213Z"
+        },
+        {
+          "id": "13f1d015-9f88-45ff-9bbc-ed18fb49d60f",
+          "type": "version-created",
+          "versionNumber": 2,
+          "user": "onlyoffice-callback",
+          "details": "Se cre\u00F3 la versi\u00F3n 2 desde onlyoffice-callback.",
+          "occurredAtUtc": "2026-05-09T11:01:53.3885956Z"
+        }
+      ]
+    },
+    {
+      "id": "90dbeb97-bad3-4325-bb6d-311f8d1994ed",
+      "name": "contrato-prueba.docx",
+      "currentVersionNumber": 2,
+      "isDeleted": false,
+      "createdAtUtc": "2026-05-09T10:45:20.6215783Z",
+      "updatedAtUtc": "2026-05-09T10:45:26.9680717Z",
+      "deletedAtUtc": null,
+      "versions": [
+        {
+          "versionNumber": 1,
+          "fileName": "contrato-prueba.docx",
+          "relativePath": "Documents\\90dbeb97-bad3-4325-bb6d-311f8d1994ed\\Versions\\v1.docx",
+          "sizeInBytes": 58195,
+          "createdAtUtc": "2026-05-09T10:45:20.6215783Z",
+          "createdBy": "qa",
+          "source": "seed"
+        },
+        {
+          "versionNumber": 2,
+          "fileName": "contrato-prueba.docx",
+          "relativePath": "Documents\\90dbeb97-bad3-4325-bb6d-311f8d1994ed\\Versions\\v2.docx",
+          "sizeInBytes": 58195,
+          "createdAtUtc": "2026-05-09T10:45:26.9680717Z",
+          "createdBy": "qa",
+          "source": "restore:v1"
+        }
+      ],
+      "history": [
+        {
+          "id": "78c86ad5-a883-4307-be54-b6e3fe88818c",
+          "type": "created",
+          "versionNumber": 1,
+          "user": "qa",
+          "details": "Documento inicializado desde demo.docx.",
+          "occurredAtUtc": "2026-05-09T10:45:20.6215783Z"
+        },
+        {
+          "id": "db52512e-771f-4957-8199-44e23adbfb25",
+          "type": "deleted",
+          "versionNumber": 1,
+          "user": "qa",
+          "details": "Documento marcado como eliminado.",
+          "occurredAtUtc": "2026-05-09T10:45:20.7128483Z"
+        },
+        {
+          "id": "f1ca0c22-8a26-4a78-a2e4-dd3a2e0abb84",
+          "type": "restored",
+          "versionNumber": 1,
+          "user": "qa",
+          "details": "Documento restaurado desde borrado l\u00F3gico.",
+          "occurredAtUtc": "2026-05-09T10:45:20.7326553Z"
+        },
+        {
+          "id": "362bed9b-bc3d-4fd0-a916-9eb3f08b9a07",
+          "type": "version-restored",
+          "versionNumber": 2,
+          "user": "qa",
+          "details": "Se restaur\u00F3 la versi\u00F3n 1 como nueva versi\u00F3n 2.",
+          "occurredAtUtc": "2026-05-09T10:45:26.9680717Z"
+        }
+      ]
+    },
+    {
+      "id": "ad580148-8f26-49db-a0b4-e70ec0d277d3",
+      "name": "demo.docx",
+      "currentVersionNumber": 4,
+      "isDeleted": false,
+      "createdAtUtc": "2026-05-09T11:38:40.9992419Z",
+      "updatedAtUtc": "2026-05-09T19:19:49.949515Z",
+      "deletedAtUtc": null,
+      "versions": [
+        {
+          "versionNumber": 1,
+          "fileName": "demo.docx",
+          "relativePath": "Documents\\ad580148-8f26-49db-a0b4-e70ec0d277d3\\Versions\\v1.docx",
+          "sizeInBytes": 58195,
+          "createdAtUtc": "2026-05-09T11:38:40.9992419Z",
+          "createdBy": "angular-ui-test",
+          "source": "upload"
+        },
+        {
+          "versionNumber": 2,
+          "fileName": "demo.docx",
+          "relativePath": "Documents\\ad580148-8f26-49db-a0b4-e70ec0d277d3\\Versions\\v2.docx",
+          "sizeInBytes": 81230,
+          "createdAtUtc": "2026-05-09T19:13:42.4135075Z",
+          "createdBy": "onlyoffice-callback",
+          "source": "onlyoffice-callback"
+        },
+        {
+          "versionNumber": 3,
+          "fileName": "demo.docx",
+          "relativePath": "Documents\\ad580148-8f26-49db-a0b4-e70ec0d277d3\\Versions\\v3.docx",
+          "sizeInBytes": 81440,
+          "createdAtUtc": "2026-05-09T19:16:34.4149197Z",
+          "createdBy": "onlyoffice-callback",
+          "source": "onlyoffice-callback"
+        },
+        {
+          "versionNumber": 4,
+          "fileName": "demo.docx",
+          "relativePath": "Documents\\ad580148-8f26-49db-a0b4-e70ec0d277d3\\Versions\\v4.docx",
+          "sizeInBytes": 81448,
+          "createdAtUtc": "2026-05-09T19:19:49.949515Z",
+          "createdBy": "onlyoffice-callback",
+          "source": "onlyoffice-callback"
+        }
+      ],
+      "history": [
+        {
+          "id": "0d43b37e-1e7a-446d-b59f-79de3a93371f",
+          "type": "created",
+          "versionNumber": 1,
+          "user": "angular-ui-test",
+          "details": "Documento creado desde un archivo subido.",
+          "occurredAtUtc": "2026-05-09T11:38:40.9992419Z"
+        },
+        {
+          "id": "f49273b2-14bf-428d-b306-5feeb4d7647e",
+          "type": "version-created",
+          "versionNumber": 2,
+          "user": "onlyoffice-callback",
+          "details": "Se cre\u00F3 la versi\u00F3n 2 desde onlyoffice-callback.",
+          "occurredAtUtc": "2026-05-09T19:13:42.4135075Z"
+        },
+        {
+          "id": "64c9a2ea-2b6a-47a3-b574-75163acaddba",
+          "type": "save-as",
+          "versionNumber": 2,
+          "user": "angular-ui-test",
+          "details": "Se genero una copia como demo-guardar-como.docx.",
+          "occurredAtUtc": "2026-05-09T19:15:02.6547374Z"
+        },
+        {
+          "id": "48602571-0db7-4448-a5ef-31f338127252",
+          "type": "version-created",
+          "versionNumber": 3,
+          "user": "onlyoffice-callback",
+          "details": "Se cre\u00F3 la versi\u00F3n 3 desde onlyoffice-callback.",
+          "occurredAtUtc": "2026-05-09T19:16:34.4149197Z"
+        },
+        {
+          "id": "63394dc7-b761-4e35-856b-134ab6d89489",
+          "type": "version-created",
+          "versionNumber": 4,
+          "user": "onlyoffice-callback",
+          "details": "Se cre\u00F3 la versi\u00F3n 4 desde onlyoffice-callback.",
+          "occurredAtUtc": "2026-05-09T19:19:49.949515Z"
+        }
+      ]
+    },
+    {
+      "id": "0fc07ab3-36ac-4132-baee-333331bc7312",
+      "name": "demo-guardar-como.docx",
+      "currentVersionNumber": 1,
+      "isDeleted": false,
+      "createdAtUtc": "2026-05-09T19:15:02.6499927Z",
+      "updatedAtUtc": "2026-05-09T19:15:02.6499927Z",
+      "deletedAtUtc": null,
+      "versions": [
+        {
+          "versionNumber": 1,
+          "fileName": "demo-guardar-como.docx",
+          "relativePath": "Documents\\0fc07ab3-36ac-4132-baee-333331bc7312\\Versions\\v1.docx",
+          "sizeInBytes": 81230,
+          "createdAtUtc": "2026-05-09T19:15:02.6499927Z",
+          "createdBy": "angular-ui-test",
+          "source": "save-as"
+        }
+      ],
+      "history": [
+        {
+          "id": "c4adb7a1-fecf-4eba-9f81-3a48b7883812",
+          "type": "created",
+          "versionNumber": 1,
+          "user": "angular-ui-test",
+          "details": "Documento creado con Guardar como.",
+          "occurredAtUtc": "2026-05-09T19:15:02.6499927Z"
+        }
+      ]
+    },
+    {
+      "id": "3b7888ec-1ecc-4d30-9f72-18cf8d441f50",
+      "name": "nuevo-documento.docx",
+      "currentVersionNumber": 3,
+      "isDeleted": false,
+      "createdAtUtc": "2026-05-09T19:18:12.0381441Z",
+      "updatedAtUtc": "2026-05-09T19:21:12.4060606Z",
+      "deletedAtUtc": null,
+      "versions": [
+        {
+          "versionNumber": 1,
+          "fileName": "nuevo-documento.docx",
+          "relativePath": "Documents\\3b7888ec-1ecc-4d30-9f72-18cf8d441f50\\Versions\\v1.docx",
+          "sizeInBytes": 58195,
+          "createdAtUtc": "2026-05-09T19:18:12.0381441Z",
+          "createdBy": "angular-ui",
+          "source": "seed"
+        },
+        {
+          "versionNumber": 2,
+          "fileName": "nuevo-documento.docx",
+          "relativePath": "Documents\\3b7888ec-1ecc-4d30-9f72-18cf8d441f50\\Versions\\v2.docx",
+          "sizeInBytes": 81230,
+          "createdAtUtc": "2026-05-09T19:20:06.7900432Z",
+          "createdBy": "onlyoffice-callback",
+          "source": "onlyoffice-callback"
+        },
+        {
+          "versionNumber": 3,
+          "fileName": "nuevo-documento.docx",
+          "relativePath": "Documents\\3b7888ec-1ecc-4d30-9f72-18cf8d441f50\\Versions\\v3.docx",
+          "sizeInBytes": 81232,
+          "createdAtUtc": "2026-05-09T19:21:12.4060606Z",
+          "createdBy": "onlyoffice-callback",
+          "source": "onlyoffice-callback"
+        }
+      ],
+      "history": [
+        {
+          "id": "7b2a29bc-a393-4bf0-a3ed-fb51d1e9440f",
+          "type": "created",
+          "versionNumber": 1,
+          "user": "angular-ui",
+          "details": "Documento inicializado desde demo.docx.",
+          "occurredAtUtc": "2026-05-09T19:18:12.0381441Z"
+        },
+        {
+          "id": "0f75cb44-68fc-4aea-a7c0-606448c791f2",
+          "type": "save-as",
+          "versionNumber": 1,
+          "user": "angular-ui",
+          "details": "Se genero una copia como cpc.",
+          "occurredAtUtc": "2026-05-09T19:19:00.9152963Z"
+        },
+        {
+          "id": "45f09916-f50c-40f3-ba62-f911b333b9a8",
+          "type": "version-created",
+          "versionNumber": 2,
+          "user": "onlyoffice-callback",
+          "details": "Se cre\u00F3 la versi\u00F3n 2 desde onlyoffice-callback.",
+          "occurredAtUtc": "2026-05-09T19:20:06.7900432Z"
+        },
+        {
+          "id": "160f420f-d1d1-472d-95cf-9cd150c2198b",
+          "type": "version-created",
+          "versionNumber": 3,
+          "user": "onlyoffice-callback",
+          "details": "Se cre\u00F3 la versi\u00F3n 3 desde onlyoffice-callback.",
+          "occurredAtUtc": "2026-05-09T19:21:12.4060606Z"
+        }
+      ]
+    },
+    {
+      "id": "e1d5b3b3-4891-41ef-9e05-11e614814c6e",
+      "name": "cpc",
+      "currentVersionNumber": 3,
+      "isDeleted": false,
+      "createdAtUtc": "2026-05-09T19:19:00.9098064Z",
+      "updatedAtUtc": "2026-05-09T19:22:22.0967704Z",
+      "deletedAtUtc": null,
+      "versions": [
+        {
+          "versionNumber": 1,
+          "fileName": "cpc",
+          "relativePath": "Documents\\e1d5b3b3-4891-41ef-9e05-11e614814c6e\\Versions\\v1.docx",
+          "sizeInBytes": 58195,
+          "createdAtUtc": "2026-05-09T19:19:00.9098064Z",
+          "createdBy": "angular-ui",
+          "source": "save-as"
+        },
+        {
+          "versionNumber": 2,
+          "fileName": "cpc",
+          "relativePath": "Documents\\e1d5b3b3-4891-41ef-9e05-11e614814c6e\\Versions\\v2.docx",
+          "sizeInBytes": 81230,
+          "createdAtUtc": "2026-05-09T19:22:06.4609194Z",
+          "createdBy": "onlyoffice-callback",
+          "source": "onlyoffice-callback"
+        },
+        {
+          "versionNumber": 3,
+          "fileName": "cpc",
+          "relativePath": "Documents\\e1d5b3b3-4891-41ef-9e05-11e614814c6e\\Versions\\v3.docx",
+          "sizeInBytes": 81230,
+          "createdAtUtc": "2026-05-09T19:22:22.0967704Z",
+          "createdBy": "onlyoffice-callback",
+          "source": "onlyoffice-callback"
+        }
+      ],
+      "history": [
+        {
+          "id": "6a2c8ec8-7f39-4778-b408-256a9e444119",
+          "type": "created",
+          "versionNumber": 1,
+          "user": "angular-ui",
+          "details": "Documento creado con Guardar como.",
+          "occurredAtUtc": "2026-05-09T19:19:00.9098064Z"
+        },
+        {
+          "id": "b2acf518-81c7-486e-8a58-c01d090f2241",
+          "type": "version-created",
+          "versionNumber": 2,
+          "user": "onlyoffice-callback",
+          "details": "Se cre\u00F3 la versi\u00F3n 2 desde onlyoffice-callback.",
+          "occurredAtUtc": "2026-05-09T19:22:06.4609194Z"
+        },
+        {
+          "id": "ba51560c-f5c3-406d-829b-bb73787e57fa",
+          "type": "version-created",
+          "versionNumber": 3,
+          "user": "onlyoffice-callback",
+          "details": "Se cre\u00F3 la versi\u00F3n 3 desde onlyoffice-callback.",
+          "occurredAtUtc": "2026-05-09T19:22:22.0967704Z"
+        }
+      ]
+    }
+  ]
+}
