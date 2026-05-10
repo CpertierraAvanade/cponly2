@@ -2,6 +2,8 @@
 
 Este repositorio queda documentado en una sola version funcional: backend .NET 8, frontend Angular 19 y ONLYOFFICE Docs en Docker, con catalogo JSON, versionado en disco, papelera, historico, subida real de archivos, guardado, guardar como y nuevo fichero desde la UI.
 
+Si lo que necesitas es replicarlo partiendo de un proyecto nuevo de .NET y Angular, sigue la guia detallada en docs/proyecto-nuevo-onlyoffice.md.
+
 ## Estado actual
 
 La integracion documentada en este README ya cubre:
