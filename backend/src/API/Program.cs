@@ -1,9 +1,12 @@
+using FormaOnly.API.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddHttpClient();
+builder.Services.AddSingleton<DocumentCatalogService>();
 
 builder.Services.AddCors(options =>
 {
@@ -28,4 +31,4 @@ if (app.Environment.IsDevelopment())
 app.UseCors("AllowAngular");
 app.UseAuthorization();
 app.MapControllers();
-app.Run();
+await app.RunAsync();

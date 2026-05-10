@@ -1,6 +1,8 @@
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
+using FormaOnly.API.Services;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FormaOnly.API.Controllers;
@@ -9,26 +11,25 @@ namespace FormaOnly.API.Controllers;
 [Route("api/v1/onlyoffice")]
 public class OnlyOfficeController : ControllerBase
 {
-    private static readonly Dictionary<Guid, int> DocumentVersions = new();
-
+    private readonly DocumentCatalogService _catalogService;
     private readonly IConfiguration _configuration;
-    private readonly IWebHostEnvironment _environment;
     private readonly IHttpClientFactory _httpClientFactory;
     private readonly ILogger<OnlyOfficeController> _logger;
 
     public OnlyOfficeController(
+        DocumentCatalogService catalogService,
         IConfiguration configuration,
-        IWebHostEnvironment environment,
         IHttpClientFactory httpClientFactory,
         ILogger<OnlyOfficeController> logger)
     {
+        _catalogService = catalogService;
         _configuration = configuration;
-        _environment = environment;
         _httpClientFactory = httpClientFactory;
         _logger = logger;
     }
 
     [HttpGet("config/{documentId:guid}")]
+    [ProducesResponseType(typeof(OnlyOfficeEditorConfig), StatusCodes.Status200OK)]
     public IActionResult GetConfig(Guid documentId)
     {
         var backendPublicBaseUrl = _configuration["OnlyOffice:BackendPublicBaseUrl"];
@@ -37,7 +38,7 @@ public class OnlyOfficeController : ControllerBase
             return Problem("Falta la configuración OnlyOffice:BackendPublicBaseUrl.");
         }
 
-        var version = GetDocumentVersion(documentId);
+        var document = _catalogService.EnsureDocument(documentId, user: "onlyoffice-config");
         var fileUrl = $"{backendPublicBaseUrl}/api/v1/onlyoffice/files/{documentId}";
         var callbackUrl = $"{backendPublicBaseUrl}/api/v1/onlyoffice/callback/{documentId}";
 
@@ -46,15 +47,29 @@ public class OnlyOfficeController : ControllerBase
             Document = new OnlyOfficeDocumentConfig
             {
                 FileType = "docx",
-                Key = $"doc-{documentId}-v{version}",
-                Title = "demo.docx",
-                Url = fileUrl
+                Key = $"doc-{documentId}-v{document.CurrentVersionNumber}",
+                Title = document.Name,
+                Url = fileUrl,
+                Permissions = new OnlyOfficeDocumentPermissions
+                {
+                    Copy = true,
+                    Download = true,
+                    Edit = true,
+                    Print = true,
+                    Review = true
+                }
             },
             DocumentType = "word",
             EditorConfig = new OnlyOfficeEditorSettings
             {
                 CallbackUrl = callbackUrl,
+                CreateUrl = "/onlyoffice",
                 Mode = "edit",
+                Customization = new OnlyOfficeEditorCustomization
+                {
+                    Autosave = true,
+                    Forcesave = true
+                },
                 User = new OnlyOfficeUserConfig
                 {
                     Id = "1",
@@ -74,11 +89,12 @@ public class OnlyOfficeController : ControllerBase
     [HttpGet("files/{documentId:guid}")]
     public IActionResult GetFile(Guid documentId)
     {
-        var path = GetStoredFilePath(documentId);
+        _catalogService.EnsureDocument(documentId, user: "onlyoffice-file");
+        var path = _catalogService.GetCurrentFilePath(documentId);
 
-        if (!System.IO.File.Exists(path))
+        if (string.IsNullOrWhiteSpace(path) || !System.IO.File.Exists(path))
         {
-            path = GetSeedFilePath();
+            path = _catalogService.GetSeedFilePath();
         }
 
         if (!System.IO.File.Exists(path))
@@ -115,46 +131,10 @@ public class OnlyOfficeController : ControllerBase
 
         var client = _httpClientFactory.CreateClient();
         var fileBytes = await client.GetByteArrayAsync(request.Url);
-
-        Directory.CreateDirectory(GetStorageDirectory());
-
-        var targetPath = GetStoredFilePath(documentId);
-        await System.IO.File.WriteAllBytesAsync(targetPath, fileBytes);
-
-        BumpDocumentVersion(documentId);
+        _catalogService.EnsureDocument(documentId, user: "onlyoffice-callback");
+        _catalogService.AddVersion(documentId, fileBytes, source: "onlyoffice-callback", user: "onlyoffice-callback");
 
         return Ok(new { error = 0 });
-    }
-
-    private string GetStorageDirectory()
-    {
-        return Path.Combine(_environment.ContentRootPath, "App_Data");
-    }
-
-    private string GetSeedFilePath()
-    {
-        return Path.Combine(GetStorageDirectory(), "demo.docx");
-    }
-
-    private string GetStoredFilePath(Guid documentId)
-    {
-        return Path.Combine(GetStorageDirectory(), $"{documentId}.docx");
-    }
-
-    private int GetDocumentVersion(Guid documentId)
-    {
-        if (!DocumentVersions.TryGetValue(documentId, out var version))
-        {
-            version = 1;
-            DocumentVersions[documentId] = version;
-        }
-
-        return version;
-    }
-
-    private void BumpDocumentVersion(Guid documentId)
-    {
-        DocumentVersions[documentId] = GetDocumentVersion(documentId) + 1;
     }
 
     private bool IsJwtEnabled()
@@ -177,14 +157,30 @@ public class OnlyOfficeController : ControllerBase
                     { "fileType", config.Document.FileType },
                     { "key", config.Document.Key },
                     { "title", config.Document.Title },
-                    { "url", config.Document.Url }
+                    { "url", config.Document.Url },
+                    { "permissions", new Dictionary<string, object>
+                        {
+                            { "copy", config.Document.Permissions.Copy },
+                            { "download", config.Document.Permissions.Download },
+                            { "edit", config.Document.Permissions.Edit },
+                            { "print", config.Document.Permissions.Print },
+                            { "review", config.Document.Permissions.Review }
+                        }
+                    }
                 }
             },
             { "documentType", config.DocumentType },
             { "editorConfig", new Dictionary<string, object>
                 {
                     { "callbackUrl", config.EditorConfig.CallbackUrl },
+                    { "createUrl", config.EditorConfig.CreateUrl },
                     { "mode", config.EditorConfig.Mode },
+                    { "customization", new Dictionary<string, object>
+                        {
+                            { "autosave", config.EditorConfig.Customization.Autosave },
+                            { "forcesave", config.EditorConfig.Customization.Forcesave }
+                        }
+                    },
                     { "user", new Dictionary<string, object>
                         {
                             { "id", config.EditorConfig.User.Id },
@@ -234,13 +230,34 @@ public sealed class OnlyOfficeDocumentConfig
     public string Key { get; set; } = string.Empty;
     public string Title { get; set; } = string.Empty;
     public string Url { get; set; } = string.Empty;
+    public OnlyOfficeDocumentPermissions Permissions { get; set; } = new();
+}
+
+public sealed class OnlyOfficeDocumentPermissions
+{
+    public bool Copy { get; set; }
+    public bool Download { get; set; }
+    public bool Edit { get; set; }
+    public bool Print { get; set; }
+    public bool Review { get; set; }
 }
 
 public sealed class OnlyOfficeEditorSettings
 {
     public string CallbackUrl { get; set; } = string.Empty;
+    public string CreateUrl { get; set; } = string.Empty;
     public string Mode { get; set; } = "edit";
+    public OnlyOfficeEditorCustomization Customization { get; set; } = new();
     public OnlyOfficeUserConfig User { get; set; } = new();
+}
+
+public sealed class OnlyOfficeEditorCustomization
+{
+    [JsonPropertyName("autosave")]
+    public bool Autosave { get; set; }
+
+    [JsonPropertyName("forcesave")]
+    public bool Forcesave { get; set; }
 }
 
 public sealed class OnlyOfficeUserConfig
